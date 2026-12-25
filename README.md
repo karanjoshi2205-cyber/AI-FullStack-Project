@@ -1,19 +1,20 @@
-# AI FullStack Project
+## Project Vision
 
-Full-stack internship project using React, Vite and Express.
+LifeOps AI aims to simplify everyday life management by bringing tasks, important documents, deadlines, and reminders together in one platform.
 
-## Setup
+The goal is to reduce the effort of managing scattered responsibilities and help users stay organized, informed, and productive.
 
-Frontend:
-cd frontend
-npm install
-npm run dev
+## Development Roadmap
 
-Backend (new terminal, project root se):
-cd backend
-npm install
-npm run dev
+The project will be developed in phases:
 
-## Local URLs
-- Frontend: http://localhost:5173
-- Backend: http://localhost:5000
+1. **Foundation:** Set up the frontend, backend, and project structure.
+2. **Core Functionality:** Build task management, document management, and a personal dashboard.
+3. **AI Integration:** Implement AI-powered document analysis to extract important dates and actionable information.
+4. **Deployment:** Prepare and deploy the application for real-world use.
+
+## Project Progress
+
+Development is currently focused on establishing the application structure and preparing the foundation for its core features.
+
+As development progresses, this README will document major features, technical improvements, and important project milestones.
