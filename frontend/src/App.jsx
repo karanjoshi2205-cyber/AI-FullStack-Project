@@ -32,7 +32,7 @@ function App() {
   const [tasks, setTasks] = useState(initialTasks)
   const [statusFilter, setStatusFilter] = useState('All')
   const [categoryFilter, setCategoryFilter] = useState('All Categories')
-
+  const [searchTerm, setSearchTerm] = useState('')
   const pending = tasks.filter(task => task.status === 'Pending')
   const completed = tasks.filter(task => task.status === 'Completed')
 
@@ -47,10 +47,12 @@ function App() {
   }
 
   const visibleTasks = tasks
-    .map((task, index) => ({ ...task, originalIndex: index }))
-    .filter(task => statusFilter === 'All' || task.status === statusFilter)
-    .filter(task => categoryFilter === 'All Categories' || task.category === categoryFilter)
-
+  .map((task, index) => ({ ...task, originalIndex: index }))
+  .filter(task =>
+    task.title.toLowerCase().includes(searchTerm.toLowerCase())
+  )
+  .filter(task => statusFilter === 'All' || task.status === statusFilter)
+  .filter(task => categoryFilter === 'All Categories' || task.category === categoryFilter)
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 md:flex">
 
@@ -208,7 +210,19 @@ function App() {
                     </button>
                   ))}
                 </div>
+                  <div className="mt-5">
+  <label className="mb-2 block text-sm font-medium text-slate-700">
+    Search Tasks
+  </label>
 
+  <input
+    type="text"
+    value={searchTerm}
+    onChange={event => setSearchTerm(event.target.value)}
+    placeholder="Search by task name..."
+    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-blue-500 sm:w-64"
+  />
+</div>
                 <div className="mt-5">
                   <label className="mb-2 block text-sm font-medium text-slate-700">
                     Filter by category
@@ -266,7 +280,7 @@ function App() {
 
                   {visibleTasks.length === 0 && (
                     <p className="py-8 text-center text-sm text-slate-500">
-                      No tasks found in this category.
+                       No tasks found. Try another search or filter.
                     </p>
                   )}
                 </div>
